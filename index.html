@@ -1,103 +1,259 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mahalaxmi Pathology | Agilus Diagnostics</title>
+<title>Agilus Diagnostics | Mahalaxmi Pathology</title>
 <style>
+:root{
+--navy:#073b4c;
+--teal:#087e8b;
+--mint:#e9f7f5;
+--line:#dce9e9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f7fa;color:#183346;font:16px system-ui,sans-serif}
-header{background:white;padding:22px 5%;border-bottom:1px solid #dce5eb}
-header strong{font-size:26px;color:#075b70}
-header small{display:block;color:#56717d}
-main{max-width:1120px;margin:auto;padding:20px}
-.hero{background:linear-gradient(120deg,#073e59,#087f83);color:white;padding:36px;border-radius:22px}
-h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
-h2{margin:0 0 15px}
-p{line-height:1.5}
-.offer{background:white;border:1px solid #dce5eb;border-radius:18px;padding:24px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.price{font-size:32px;font-weight:800;color:#08776e}
-del{color:#657984}
-button{background:#08776e;color:white;border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer}
-button.secondary{background:#e8f3f3;color:#075b70}
-.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
-.panel{background:white;border:1px solid #dce5eb;border-radius:18px;padding:20px}
-aside{position:sticky;top:15px}
-input,select{width:100%;padding:14px;border:1px solid #b9ccd3;border-radius:10px;font:inherit;margin-bottom:10px}
-.test,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #e6edf0}
-.test small{display:block;color:#657984;margin-top:5px}
-.test button{min-width:82px}
-.total{font-size:27px;font-weight:800;color:#075b70}
-.muted{color:#607985;font-size:13px}
-.saving{color:#08776e;font-weight:700}
-footer{text-align:center;padding:30px;color:#607985}
-a{color:inherit}
-@media(max-width:720px){
-.layout{grid-template-columns:1fr}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f7fbfb;color:#18323b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{background:var(--navy);color:white;text-align:center;padding:9px;font-size:13px}
+header{position:sticky;top:0;background:white;z-index:10;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy)}
+.logo{background:var(--teal);color:white;border-radius:14px;padding:8px 15px;font-size:28px}
+.brand small{display:block;color:#627780}
+nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+button,.btn{display:inline-block;background:var(--teal);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}
+button:hover,.btn:hover{background:var(--navy);color:white}
+.secondary{background:var(--mint);color:var(--navy)}
+.hero{padding:75px 0;background:linear-gradient(120deg,#edf9f7,#fff,#d5efeb)}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
+h1{font-size:clamp(35px,5vw,58px);line-height:1.12;color:var(--navy);margin:14px 0}
+h2,h3{color:var(--navy)}
+h2{font-size:32px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:800;text-transform:uppercase}
+.muted{color:#627780}
+section{padding:55px 0}
+.center{text-align:center}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #073b4c09;min-width:0}
+.hero-card{background:white;border-radius:28px;padding:35px;box-shadow:0 20px 50px #073b4c18}
+.hero-card .symbol{font-size:60px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{background:linear-gradient(135deg,#073b4c,#087e8b);color:white;border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.offer h2{color:white;margin:6px 0}
+.offer-price{font-size:42px;font-weight:800}
+.offer button{background:white;color:var(--navy)}
+.calculator{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+input,select{width:100%;padding:14px;border:1px solid #c8dcdc;border-radius:10px;font:inherit;margin-bottom:10px;background:white}
+#results{max-height:590px;overflow:auto}
+.test,.selected-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.test small{display:block;color:#627780}
+.test button{padding:9px 13px;min-width:76px}
+.test button.active{background:#dcefeb;color:var(--navy)}
+.amount{white-space:nowrap;font-weight:750}
+aside{position:sticky;top:115px}
+.summary{background:#edf8f6;padding:18px;border-radius:14px;margin-top:18px}
+.line{display:flex;justify-content:space-between;gap:12px;margin:9px 0}
+.savings{color:#08776e;font-weight:700}
+.total{border-top:1px solid #bcdad5;padding-top:12px;font-size:24px;font-weight:800;color:var(--navy)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer{background:var(--navy);color:white;padding:28px 0;font-size:13px}
+.note{font-size:12px;color:#627780}
+#about{background:var(--mint)}
+@media(max-width:800px){
+.hero-grid,.calculator,.contact,.cards{grid-template-columns:1fr}
+.hero{padding:40px 0}
+section{padding:35px 0}
 aside{position:static}
-.hero{padding:24px}
-.test{font-size:14px}
+#results{max-height:420px}
+.nav{gap:8px}
+nav{gap:12px;font-size:12px}
+.card,.panel{padding:18px}
+.test{font-size:13px;flex-wrap:wrap}
 }
 </style>
 </head>
 <body>
-<header>
-<strong>Mahalaxmi Pathology</strong>
-<small>Agilus Diagnostics · Yavatmal</small>
-</header>
-<main>
-<section class="hero">
-<small>DIAGNOSTIC TEST PRICE DIRECTORY</small>
-<h1>Your health. Clear pricing.</h1>
-<p>Search 69 laboratory tests and calculate your estimated test cost in seconds.</p>
-<a href="#directory">Explore tests ↓</a>
-</section>
-<section class="offer">
-<div>
-<small class="saving">SPECIAL COMBO OFFER · 66% OFF</small>
-<h2>Vitamin B12 + Vitamin D</h2>
-<del>₹2,950</del>
-<span class="price">₹1,000</span>
-<p class="saving">Save ₹1,950</p>
+
+<div class="top" data-en="Quality • Care • Trust | Yavatmal, Maharashtra" data-mr="गुणवत्ता • सेवा • विश्वास | यवतमाळ, महाराष्ट्र">
+Quality • Care • Trust | Yavatmal, Maharashtra
 </div>
-<button id="combo">Add combo</button>
+
+<header>
+<div class="wrap nav">
+<a href="#home" class="brand">
+<span class="logo">✚</span>
+<span><strong>Agilus Diagnostics</strong><small>Mahalaxmi Pathology</small></span>
+</a>
+<nav>
+<a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+<a href="#rates" data-en="Tests & Offers" data-mr="तपासणी व ऑफर्स">Tests & Offers</a>
+<a href="#services" data-en="Services" data-mr="सेवा">Services</a>
+<a href="#about" data-en="About" data-mr="आमच्याबद्दल">About</a>
+<a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
+</nav>
+<button id="langBtn" class="secondary">मराठी</button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow" data-en="Your health, our priority" data-mr="आपले आरोग्य, आमचे प्राधान्य">Your health, our priority</div>
+<h1 data-en="Clarity in every test. Confidence in every step." data-mr="प्रत्येक तपासणीत स्पष्टता. प्रत्येक पावलावर विश्वास.">Clarity in every test. Confidence in every step.</h1>
+<p class="muted" data-en="Welcome to Agilus Diagnostics | Mahalaxmi Pathology, Yavatmal. Explore diagnostic services, test prices and health check-up offers." data-mr="Agilus Diagnostics | Mahalaxmi Pathology, यवतमाळ येथे आपले स्वागत आहे. तपासणीचे दर, सेवा आणि ऑफर्स पहा.">
+Welcome to Agilus Diagnostics | Mahalaxmi Pathology, Yavatmal. Explore diagnostic services, test prices and health check-up offers.
+</p>
+<div class="actions">
+<a class="btn" href="#rates" data-en="View Test Rates & Offers" data-mr="तपासणीचे दर व ऑफर्स पहा">View Test Rates & Offers</a>
+<a class="btn secondary" href="https://wa.me/919699649349" data-en="WhatsApp Enquiry" data-mr="व्हॉट्सॲप चौकशी">WhatsApp Enquiry</a>
+</div>
+</div>
+<div class="hero-card">
+<div class="symbol">🧪</div>
+<h2>Diagnostics & Pathology</h2>
+<p>✓ 69 listed diagnostic tests</p>
+<p>✓ Transparent patient pricing</p>
+<p>✓ Home sample collection</p>
+<p>✓ Open daily: 7 AM – 11 PM</p>
+</div>
+</div>
 </section>
-<div class="layout">
-<section class="panel" id="directory">
-<h2>Find a test</h2>
-<input id="search" type="search" placeholder="Search CBC, TFT, sugar, Vitamin D..." aria-label="Search tests">
-<select id="sort">
+
+<section id="rates">
+<div class="wrap">
+<div class="center">
+<div class="eyebrow">Transparent pricing</div>
+<h2 data-en="Test Rates & Special Offers" data-mr="तपासणीचे दर व विशेष ऑफर्स">Test Rates & Special Offers</h2>
+<p class="muted">Search 69 tests and calculate your estimated total.</p>
+</div>
+
+<div class="offer">
+<div>
+<small>SPECIAL COMBO OFFER</small>
+<h2>Vitamin B12 + Vitamin D</h2>
+<div>MRP <del>₹2,950</del></div>
+<div class="offer-price">₹1,000</div>
+<strong>Save ₹1,950 · 66% OFF (approx.)</strong>
+<p>Confirm offer availability with the centre.</p>
+</div>
+<button onclick="addCombo()">Select Combo +</button>
+</div>
+
+<div class="calculator">
+<div class="panel">
+<h3>Search Diagnostic Tests</h3>
+<input id="search" aria-label="Search tests" placeholder="Search CBC, Thyroid, Vitamin D..." oninput="render()">
+<select id="sort" aria-label="Sort tests" onchange="render()">
 <option value="default">Default order</option>
-<option value="asc">Price: low to high</option>
-<option value="desc">Price: high to low</option>
+<option value="az">Name A–Z</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
 </select>
 <p class="muted" id="count"></p>
 <div id="results"></div>
-</section>
-<aside class="panel" id="quote">
-<h2>Your test estimate</h2>
-<div id="cart"></div>
-<div id="totals" aria-live="polite"></div>
-<button id="copy">Copy estimate</button>
-<button class="secondary" id="clear">Clear</button>
-<p class="muted" id="status"></p>
-<p class="muted">Estimate only. Confirm final charges and test requirements with the laboratory. Tests should be selected with appropriate medical guidance.</p>
+</div>
+
+<aside class="panel">
+<h3>🧾 Your Test Requirement</h3>
+<p class="muted">Select tests to calculate your estimate.</p>
+<div id="selected"></div>
+<div class="summary">
+<div class="line"><span>Selected tests</span><strong id="quantity">0</strong></div>
+<div class="line"><span>Total MRP</span><strong id="mrp">₹0</strong></div>
+<div class="line savings"><span>Total savings</span><strong id="saving">₹0</strong></div>
+<div class="line"><span>Discount</span><strong id="discount">0%</strong></div>
+<div class="line total"><span>Payable</span><span id="payable">₹0</span></div>
+</div>
+<div class="actions">
+<button onclick="copyEstimate()">Copy Estimate</button>
+<button class="secondary" onclick="clearAll()">Clear All</button>
+<a class="btn" id="whatsapp" href="https://wa.me/919699649349" target="_blank" rel="noopener">WhatsApp Estimate</a>
+</div>
+<p class="note">Estimated prices only. Confirm final charges and availability with the centre.</p>
 </aside>
 </div>
-</main>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<div class="center">
+<div class="eyebrow">Our Services</div>
+<h2 data-en="Diagnostic Services" data-mr="निदान सेवा">Diagnostic Services</h2>
+</div>
+<div class="cards">
+<div class="card">
+<h3>🩸 Pathology Services</h3>
+<p data-en="Enquire about blood tests, urine tests and other laboratory investigations." data-mr="रक्त, लघवी आणि इतर प्रयोगशाळा तपासण्यांबाबत चौकशी करा.">Enquire about blood tests, urine tests and other laboratory investigations.</p>
+</div>
+<div class="card">
+<h3>💚 Health Check-ups</h3>
+<p data-en="Explore available health check-up options and special offers." data-mr="आरोग्य तपासणीचे पर्याय आणि विशेष ऑफर्स पहा.">Explore available health check-up options and special offers.</p>
+</div>
+<div class="card">
+<h3>🏠 Home Sample Collection</h3>
+<p data-en="Contact our centre to arrange home sample collection." data-mr="घरी नमुना संकलनासाठी आमच्या केंद्राशी संपर्क साधा.">Contact our centre to arrange home sample collection.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="eyebrow">About Our Centre</div>
+<h2 data-en="Care you can connect with." data-mr="विश्वासाने संपर्क साधा.">Care you can connect with.</h2>
+<p data-en="Agilus Diagnostics | Mahalaxmi Pathology aims to make diagnostic service enquiries, test pricing and health check-up information easier for patients in Yavatmal." data-mr="यवतमाळमधील रुग्णांसाठी निदान सेवा, तपासणीचे दर आणि आरोग्य तपासणीची माहिती सुलभ करणे हा आमचा प्रयत्न आहे.">Agilus Diagnostics | Mahalaxmi Pathology aims to make diagnostic service enquiries, test pricing and health check-up information easier for patients in Yavatmal.</p>
+<div class="cards">
+<div class="card"><h3>01. Contact Us</h3><p>Call or WhatsApp your enquiry.</p></div>
+<div class="card"><h3>02. Confirm Details</h3><p>Confirm test availability, charges and preparation.</p></div>
+<div class="card"><h3>03. Plan Your Visit</h3><p>Visit our centre or enquire about home collection.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="center">
+<h2 data-en="Contact Us" data-mr="संपर्क साधा">Contact Us</h2>
+</div>
+<div class="contact">
+<div class="card">
+<h3>Agilus Diagnostics | Mahalaxmi Pathology</h3>
+<p>📍 Shop No G3, Tirumala Tower, Arni Road, Yavatmal 445001, Maharashtra</p>
+<p>📞 <a href="tel:+919699649349">+91 96996 49349</a></p>
+<p>🕖 Every day: 7:00 AM – 11:00 PM</p>
+<p>🏠 Home sample collection available by arrangement.</p>
+<div class="actions">
+<a class="btn" href="tel:+919699649349">Call Now</a>
+<a class="btn secondary" href="https://wa.me/919699649349">WhatsApp</a>
+</div>
+</div>
+<div class="card">
+<h3>📍 Find Us in Yavatmal</h3>
+<p>Tirumala Tower, Arni Road</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Shop+No+G3+Tirumala+Tower+Arni+Road+Yavatmal+445001" target="_blank" rel="noopener">Open Google Maps</a>
+</div>
+</div>
+<p class="note">Information is for general enquiry purposes and is not medical advice. Test selection and interpretation should be guided by a qualified healthcare professional. Confirm availability, preparation instructions and charges with the centre.</p>
+</div>
+</section>
+
 <footer>
-Mahalaxmi Pathology<br>
-Tirumala Tower, Arni Road, Yavatmal<br>
-Price list effective 1 November 2026<br>
-No personal information collected
+<div class="wrap">
+<strong>Agilus Diagnostics | Mahalaxmi Pathology</strong>
+<p>Yavatmal, Maharashtra • Care • Quality • Trust</p>
+© <span id="year"></span> All rights reserved.
+</div>
 </footer>
+
 <script>
-const data=[
+const tests=[
 ["5100","ABO Group & RH Type, EDTA Whole Blood",175],
 ["3109","AFP - Alpha Fetoprotein, Serum",1050],
 ["1705R","AMH Mullerian Inhibiting Substance, Serum",2300],
-["1100","ANA Anti-Nuclear Antibody by IFA",1400],
+["1100","ANA Anti-Nuclear Antibody (ANA) by IFA",1400],
 ["1360","ANC - Antenatal Combo",1700],
 ["3301","Anti CCP Antibodies",2250],
 ["4640","Anti Phospholipid Antibodies (APLA) Total-Profile",5200],
@@ -162,124 +318,114 @@ const data=[
 ["5200U","Urine Routine / Urine Analysis",150],
 ["2366","VDRL, Serum",280],
 ["3020","Vitamin B12 (Cyanocobalamine), Serum",1350],
-["8823","Vitamin D Total, 25-Hydroxy Vitamin D, Serum",1600]
+["8823","Vitamin D Total, 25 - Hydroxy Vitamin D, Serum",1600]
 ];
 
-const tests=data.map((t,i)=>({
-n:i+1,code:t[0],name:t[1],mrp:t[2]
-}));
-
-const $=id=>document.getElementById(id);
 const selected=new Set();
-const money=n=>'₹'+n.toLocaleString('en-IN');
+const el=id=>document.getElementById(id);
+const money=n=>"₹"+n.toLocaleString("en-IN");
 
-const aliases={
-1:'blood group',
-11:'cbc hemogram complete blood count',
-13:'crp',
-25:'fbs sugar',
-26:'ppbs sugar',
-27:'diabetes hba1c',
-42:'kft rft kidney',
-45:'cholesterol lipid',
-46:'lft liver',
-60:'tft thyroid',
-61:'tft thyroid',
-65:'tsh thyroid',
-68:'b12',
-69:'d3 vitamin d'
-};
+function toggle(code){
+if(selected.has(code)){
+selected.delete(code);
+}else{
+selected.add(code);
+}
+render();
+}
+
+function addCombo(){
+selected.add("3020");
+selected.add("8823");
+render();
+}
+
+function clearAll(){
+selected.clear();
+render();
+}
 
 function totals(){
-let rows=tests.filter(t=>selected.has(t.n));
-let mrp=rows.reduce((s,t)=>s+t.mrp,0);
-let combo=selected.has(68)&&selected.has(69);
-let saving=combo?1950:0;
-return {rows,mrp,saving,pay:mrp-saving,combo};
+const items=tests.filter(t=>selected.has(t[0]));
+const mrp=items.reduce((sum,t)=>sum+t[2],0);
+const combo=selected.has("3020")&&selected.has("8823");
+const saving=combo?1950:0;
+return {items,mrp,saving,payable:mrp-saving};
+}
+
+function estimate(){
+const t=totals();
+return [
+"Agilus Diagnostics | Mahalaxmi Pathology",
+"Test Requirement Estimate",
+...t.items.map(x=>x[1]+" - "+money(x[2])),
+"Total MRP: "+money(t.mrp),
+"Savings: "+money(t.saving),
+"Estimated payable: "+money(t.payable),
+"Please confirm prices and availability."
+].join("\n");
 }
 
 function render(){
-let q=$('search').value.toLowerCase().trim();
-let rows=tests.filter(t=>
-(t.name+' '+t.code+' '+(aliases[t.n]||''))
-.toLowerCase().includes(q));
+const q=el("search").value.toLowerCase().trim();
+const sort=el("sort").value;
+let list=tests.filter(t=>(t[0]+" "+t[1]).toLowerCase().includes(q));
 
-if($('sort').value==='asc')
-rows.sort((a,b)=>a.mrp-b.mrp);
+if(sort==="az")list.sort((a,b)=>a[1].localeCompare(b[1]));
+if(sort==="low")list.sort((a,b)=>a[2]-b[2]);
+if(sort==="high")list.sort((a,b)=>b[2]-a[2]);
 
-if($('sort').value==='desc')
-rows.sort((a,b)=>b.mrp-a.mrp);
+el("count").textContent=list.length+" of "+tests.length+" tests";
 
-$('count').textContent=rows.length+' tests found';
-
-$('results').innerHTML=rows.map(t=>`
+el("results").innerHTML=list.map(t=>`
 <div class="test">
 <div>
-<strong>${t.name}</strong>
-<small>MRP ${money(t.mrp)} · Code ${t.code}</small>
+<strong>${t[1]}</strong>
+<small>Test code: ${t[0]}</small>
 </div>
-<button class="${selected.has(t.n)?'secondary':''}" data-id="${t.n}">
-${selected.has(t.n)?'✓ Added':'+ Add'}
+<div class="amount">${money(t[2])}</div>
+<button class="${selected.has(t[0])?"active":""}" onclick="toggle('${t[0]}')">
+${selected.has(t[0])?"✓ Added":"+ Add"}
 </button>
-</div>`).join('')||'<p>No matching tests.</p>';
+</div>`).join("")||"<p>No matching tests found.</p>";
 
-let a=totals();
+const t=totals();
 
-$('cart').innerHTML=a.rows.map(t=>`
-<div class="line">
-<span>${t.name}<br><small>${money(t.mrp)}</small></span>
-<button class="secondary" data-id="${t.n}">×</button>
-</div>`).join('')||'<p class="muted">Add tests to calculate your estimate.</p>';
+el("selected").innerHTML=t.items.map(x=>`
+<div class="selected-row">
+<div>${x[1]}<br><strong>${money(x[2])}</strong></div>
+<button class="secondary" onclick="toggle('${x[0]}')" aria-label="Remove test">×</button>
+</div>`).join("")||'<p class="muted">No tests selected yet.</p>';
 
-$('totals').innerHTML=`
-<p>Selected tests: ${a.rows.length}</p>
-<p>Total MRP: ${money(a.mrp)}</p>
-<p class="saving">Discount / Savings: ${money(a.saving)}
-${a.mrp?'('+Math.round(a.saving/a.mrp*100)+'%)':''}</p>
-<p class="total">Payable: ${money(a.pay)}</p>`;
-
-$('combo').textContent=a.combo?'✓ Combo added':'Add combo';
+el("quantity").textContent=t.items.length;
+el("mrp").textContent=money(t.mrp);
+el("saving").textContent=money(t.saving);
+el("payable").textContent=money(t.payable);
+el("discount").textContent=t.mrp?((t.saving/t.mrp)*100).toFixed(1)+"%":"0%";
+el("whatsapp").href="https://wa.me/919699649349?text="+encodeURIComponent(estimate());
 }
 
-document.addEventListener('click',e=>{
-let b=e.target.closest('[data-id]');
-if(b){
-let n=+b.dataset.id;
-selected.has(n)?selected.delete(n):selected.add(n);
-render();
+async function copyEstimate(){
+try{
+await navigator.clipboard.writeText(estimate());
+alert("Estimate copied!");
+}catch(e){
+window.prompt("Copy your estimate:",estimate());
 }
+}
+
+let lang="en";
+
+el("langBtn").addEventListener("click",()=>{
+lang=lang==="en"?"mr":"en";
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-en]").forEach(node=>{
+node.textContent=node.dataset[lang];
+});
+el("langBtn").textContent=lang==="en"?"मराठी":"English";
 });
 
-$('combo').onclick=()=>{
-selected.add(68);
-selected.add(69);
-render();
-$('quote').scrollIntoView({behavior:'smooth',block:'nearest'});
-};
-
-$('search').oninput=render;
-$('sort').onchange=render;
-
-$('clear').onclick=()=>{
-selected.clear();
-render();
-};
-
-$('copy').onclick=async()=>{
-let a=totals();
-let str='Mahalaxmi Pathology — Test estimate\n'
-+a.rows.map(t=>t.name+' — '+money(t.mrp)).join('\n')
-+'\nMRP: '+money(a.mrp)
-+'\nSavings: '+money(a.saving)
-+'\nPayable: '+money(a.pay);
-try{
-await navigator.clipboard.writeText(str);
-$('status').textContent='Estimate copied.';
-}catch(e){
-$('status').textContent='Please select and copy the estimate manually.';
-}
-};
-
+el("year").textContent=new Date().getFullYear();
 render();
 </script>
 </body>
