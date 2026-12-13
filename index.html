@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalaxmi Pathology | Agilus Diagnostics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7fa;color:#183346;font:16px system-ui,sans-serif}
+header{background:white;padding:22px 5%;border-bottom:1px solid #dce5eb}
+header strong{font-size:26px;color:#075b70}
+header small{display:block;color:#56717d}
+main{max-width:1120px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#073e59,#087f83);color:white;padding:36px;border-radius:22px}
+h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
+h2{margin:0 0 15px}
+p{line-height:1.5}
+.offer{background:white;border:1px solid #dce5eb;border-radius:18px;padding:24px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.price{font-size:32px;font-weight:800;color:#08776e}
+del{color:#657984}
+button{background:#08776e;color:white;border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#e8f3f3;color:#075b70}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.panel{background:white;border:1px solid #dce5eb;border-radius:18px;padding:20px}
+aside{position:sticky;top:15px}
+input,select{width:100%;padding:14px;border:1px solid #b9ccd3;border-radius:10px;font:inherit;margin-bottom:10px}
+.test,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #e6edf0}
+.test small{display:block;color:#657984;margin-top:5px}
+.test button{min-width:82px}
+.total{font-size:27px;font-weight:800;color:#075b70}
+.muted{color:#607985;font-size:13px}
+.saving{color:#08776e;font-weight:700}
+footer{text-align:center;padding:30px;color:#607985}
+a{color:inherit}
+@media(max-width:720px){
+.layout{grid-template-columns:1fr}
+aside{position:static}
+.hero{padding:24px}
+.test{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>Mahalaxmi Pathology</strong>
+<small>Agilus Diagnostics · Yavatmal</small>
+</header>
+<main>
+<section class="hero">
+<small>DIAGNOSTIC TEST PRICE DIRECTORY</small>
+<h1>Your health. Clear pricing.</h1>
+<p>Search 69 laboratory tests and calculate your estimated test cost in seconds.</p>
+<a href="#directory">Explore tests ↓</a>
+</section>
+<section class="offer">
+<div>
+<small class="saving">SPECIAL COMBO OFFER · 66% OFF</small>
+<h2>Vitamin B12 + Vitamin D</h2>
+<del>₹2,950</del>
+<span class="price">₹1,000</span>
+<p class="saving">Save ₹1,950</p>
+</div>
+<button id="combo">Add combo</button>
+</section>
+<div class="layout">
+<section class="panel" id="directory">
+<h2>Find a test</h2>
+<input id="search" type="search" placeholder="Search CBC, TFT, sugar, Vitamin D..." aria-label="Search tests">
+<select id="sort">
+<option value="default">Default order</option>
+<option value="asc">Price: low to high</option>
+<option value="desc">Price: high to low</option>
+</select>
+<p class="muted" id="count"></p>
+<div id="results"></div>
+</section>
+<aside class="panel" id="quote">
+<h2>Your test estimate</h2>
+<div id="cart"></div>
+<div id="totals" aria-live="polite"></div>
+<button id="copy">Copy estimate</button>
+<button class="secondary" id="clear">Clear</button>
+<p class="muted" id="status"></p>
+<p class="muted">Estimate only. Confirm final charges and test requirements with the laboratory. Tests should be selected with appropriate medical guidance.</p>
+</aside>
+</div>
+</main>
+<footer>
+Mahalaxmi Pathology<br>
+Tirumala Tower, Arni Road, Yavatmal<br>
+Price list effective 1 November 2026<br>
+No personal information collected
+</footer>
+<script>
+const data=[
+["5100","ABO Group & RH Type, EDTA Whole Blood",175],
+["3109","AFP - Alpha Fetoprotein, Serum",1050],
+["1705R","AMH Mullerian Inhibiting Substance, Serum",2300],
+["1100","ANA Anti-Nuclear Antibody by IFA",1400],
+["1360","ANC - Antenatal Combo",1700],
+["3301","Anti CCP Antibodies",2250],
+["4640","Anti Phospholipid Antibodies (APLA) Total-Profile",5200],
+["3062","Anti-Thyroid Peroxidase Antibodies (ATPO)",1850],
+["3121","CA 125, Serum",1550],
+["4836H","Calcium, Serum",220],
+["5110G","CBC-5, EDTA Whole Blood",250],
+["3258","CEA Carcinoembryonic Antigen, Serum",1000],
+["1535N","C-Reactive Protein, Serum (Quantitative)",540],
+["1320H","Creatinine, Serum",220],
+["1221CS","Culture Aerobic & Susceptibility",1250],
+["1285CS","Culture, Urine With Susceptibility",775],
+["1568HD","Electrolytes (Na/K/Cl), Serum",525],
+["3155","Estradiol (E2), Serum",850],
+["3170","Ferritin, Serum",1000],
+["3522","Folic Acid, Serum",1400],
+["3174","Follicle Stimulating Hormone (FSH), Serum",650],
+["3248FT","Free Testosterone, Serum",2100],
+["3228","Free Thyroxine (FT4), Serum",500],
+["3234","Free Triiodothyronine (FT3), Serum",500],
+["1302H","Glucose Fasting (FBS), Fluoride Plasma",80],
+["1302","Glucose Post-Prandial (PPBS), Fluoride Plasma",80],
+["3180","HbA1C, EDTA Whole Blood",450],
+["2470","HBsAg (Hepatitis B Surface Antigen), Serum",500],
+["3184","HCG (Human Chorionic Gonadotropin), Serum",850],
+["2446R","HCV Abs (Hepatitis C Virus Antibodies) Rapid, Serum",1200],
+["3834","Hemoglobin Variant Analysis - Blood",1200],
+["2456","Hepatitis B E Antigen, Serum",1150],
+["2470R","Hepatitis B Surface Antigen (Rapid), Serum",500],
+["9916R","HIV Antibodies (Rapid), Serum",600],
+["9916","HIV Screening (4th Generation Assay), Serum",530],
+["1348","HLA B27 By PCR, EDTA Whole Blood",4000],
+["3344","Homocysteine, Serum/Plasma",1400],
+["3192","Insulin, Fasting Serum",1050],
+["3192A","Insulin, Serum (Post-Prandial)",1050],
+["3532D","Iron, Serum",320],
+["5814B","Karyotyping By G-Banding (Blood Lympho Culture)",3800],
+["1342","Kidney Function Test (11) / Renal Function Test",800],
+["1284","LBC (Liquid-Based Cytology)",1350],
+["2021","LH, FSH, Prolactin, Serum",1700],
+["1209AD","Lipid Profile, Serum",770],
+["1388","Liver Function Profile, Serum",800],
+["3198","Luteinizing Hormone (LH), Serum",650],
+["1268D","Maternal Screen - Double Marker (FMF Approved), Serum",2750],
+["1267P","Maternal Screen - Triple Marker, Serum",3200],
+["1275P","Maternal Screen - Quadruple Marker, Serum",4200],
+["1511","Medium Biopsy Specimen, Tissue",1500],
+["1500","Small Tissue Biopsy",850],
+["3163","Progesterone, Serum",850],
+["3206","Prolactin, Serum",650],
+["3546","Prostate Specific Antigen (PSA Total), Serum",1050],
+["3892","Prothrombin Time, Citrate Plasma",350],
+["1540D","RA Factor (Rheumatoid Factor Quantitative), Serum",950],
+["2434","TB PCR",2250],
+["3244","Testosterone Total, Serum",850],
+["1499","Thyroid Panel II (FT3, FT4, TSH), Serum",750],
+["TPC","Thyroid Panel (T3, T4, TSH), Serum",580],
+["3533UHD","TIBC (Total Iron Binding Capacity), Serum",450],
+["9901","TORCH IgG & IgM Antibodies",3600],
+["1245E","Total IgE, Serum",1200],
+["3250","TSH 3rd Generation Ultrasensitive, Serum",380],
+["5200U","Urine Routine / Urine Analysis",150],
+["2366","VDRL, Serum",280],
+["3020","Vitamin B12 (Cyanocobalamine), Serum",1350],
+["8823","Vitamin D Total, 25-Hydroxy Vitamin D, Serum",1600]
+];
+
+const tests=data.map((t,i)=>({
+n:i+1,code:t[0],name:t[1],mrp:t[2]
+}));
+
+const $=id=>document.getElementById(id);
+const selected=new Set();
+const money=n=>'₹'+n.toLocaleString('en-IN');
+
+const aliases={
+1:'blood group',
+11:'cbc hemogram complete blood count',
+13:'crp',
+25:'fbs sugar',
+26:'ppbs sugar',
+27:'diabetes hba1c',
+42:'kft rft kidney',
+45:'cholesterol lipid',
+46:'lft liver',
+60:'tft thyroid',
+61:'tft thyroid',
+65:'tsh thyroid',
+68:'b12',
+69:'d3 vitamin d'
+};
+
+function totals(){
+let rows=tests.filter(t=>selected.has(t.n));
+let mrp=rows.reduce((s,t)=>s+t.mrp,0);
+let combo=selected.has(68)&&selected.has(69);
+let saving=combo?1950:0;
+return {rows,mrp,saving,pay:mrp-saving,combo};
+}
+
+function render(){
+let q=$('search').value.toLowerCase().trim();
+let rows=tests.filter(t=>
+(t.name+' '+t.code+' '+(aliases[t.n]||''))
+.toLowerCase().includes(q));
+
+if($('sort').value==='asc')
+rows.sort((a,b)=>a.mrp-b.mrp);
+
+if($('sort').value==='desc')
+rows.sort((a,b)=>b.mrp-a.mrp);
+
+$('count').textContent=rows.length+' tests found';
+
+$('results').innerHTML=rows.map(t=>`
+<div class="test">
+<div>
+<strong>${t.name}</strong>
+<small>MRP ${money(t.mrp)} · Code ${t.code}</small>
+</div>
+<button class="${selected.has(t.n)?'secondary':''}" data-id="${t.n}">
+${selected.has(t.n)?'✓ Added':'+ Add'}
+</button>
+</div>`).join('')||'<p>No matching tests.</p>';
+
+let a=totals();
+
+$('cart').innerHTML=a.rows.map(t=>`
+<div class="line">
+<span>${t.name}<br><small>${money(t.mrp)}</small></span>
+<button class="secondary" data-id="${t.n}">×</button>
+</div>`).join('')||'<p class="muted">Add tests to calculate your estimate.</p>';
+
+$('totals').innerHTML=`
+<p>Selected tests: ${a.rows.length}</p>
+<p>Total MRP: ${money(a.mrp)}</p>
+<p class="saving">Discount / Savings: ${money(a.saving)}
+${a.mrp?'('+Math.round(a.saving/a.mrp*100)+'%)':''}</p>
+<p class="total">Payable: ${money(a.pay)}</p>`;
+
+$('combo').textContent=a.combo?'✓ Combo added':'Add combo';
+}
+
+document.addEventListener('click',e=>{
+let b=e.target.closest('[data-id]');
+if(b){
+let n=+b.dataset.id;
+selected.has(n)?selected.delete(n):selected.add(n);
+render();
+}
+});
+
+$('combo').onclick=()=>{
+selected.add(68);
+selected.add(69);
+render();
+$('quote').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+
+$('search').oninput=render;
+$('sort').onchange=render;
+
+$('clear').onclick=()=>{
+selected.clear();
+render();
+};
+
+$('copy').onclick=async()=>{
+let a=totals();
+let str='Mahalaxmi Pathology — Test estimate\n'
++a.rows.map(t=>t.name+' — '+money(t.mrp)).join('\n')
++'\nMRP: '+money(a.mrp)
++'\nSavings: '+money(a.saving)
++'\nPayable: '+money(a.pay);
+try{
+await navigator.clipboard.writeText(str);
+$('status').textContent='Estimate copied.';
+}catch(e){
+$('status').textContent='Please select and copy the estimate manually.';
+}
+};
+
+render();
+</script>
+</body>
+</html>
